@@ -1,0 +1,368 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عيدكم مبارك | تهنئة عيد الفطر</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Amiri & Tajawal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        :root {
+            --bg-cream: #F9F6F0;
+            --card-ivory: #FFFDF9;
+            --sage-calm: #6B7B6B;
+            --sage-light: #E8EDE8;
+            --sand-gold: #C2A878;
+            --text-charcoal: #3D3D38;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #F4EFE6 0%, #E8EDE8 50%, #F9F6F0 100%);
+            color: var(--text-charcoal);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .font-amiri {
+            font-family: 'Amiri', serif;
+        }
+
+        /* Subtle paper texture */
+        .paper-texture {
+            position: fixed;
+            inset: 0;
+            background-image: radial-gradient(rgba(107, 123, 107, 0.06) 1px, transparent 1px);
+            background-size: 24px 24px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Gentle floating animation */
+        @keyframes gentleFloat {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        .float-slow {
+            animation: gentleFloat 5s ease-in-out infinite;
+        }
+
+        .float-slower {
+            animation: gentleFloat 7s ease-in-out 1.5s infinite;
+        }
+
+        /* Soft fade in */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-up {
+            animation: fadeUp 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Card Flip Animation */
+        .perspective {
+            perspective: 1000px;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+        }
+
+        .card-flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 1rem;
+        }
+
+        .card-back {
+            transform: rotateY(180deg);
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center p-4 sm:p-6">
+
+    <!-- Subtle Background Texture -->
+    <div class="paper-texture"></div>
+
+    <!-- Decorative Floating Stars -->
+    <div class="fixed top-10 right-10 text-[#C2A878]/50 text-2xl float-slow pointer-events-none select-none">✦</div>
+    <div class="fixed bottom-12 left-10 text-[#6B7B6B]/40 text-3xl float-slower pointer-events-none select-none">✧</div>
+    <div class="fixed top-1/3 left-8 text-[#C2A878]/40 text-xl float-slow pointer-events-none select-none">✦</div>
+
+    <!-- Main Greeting Card -->
+    <main class="relative z-10 w-full max-w-md mx-auto animate-fade-up">
+        <div class="bg-[#FFFDF9]/95 backdrop-blur-sm border border-[#C2A878]/30 rounded-[2rem] shadow-[0_20px_50px_rgba(107,123,107,0.12)] p-7 sm:p-10 text-center relative overflow-hidden">
+
+            <!-- Soft Corner Ornaments -->
+            <div class="absolute top-4 right-4 w-10 h-10 border-t-2 border-r-2 border-[#C2A878]/40 rounded-tr-xl"></div>
+            <div class="absolute top-4 left-4 w-10 h-10 border-t-2 border-l-2 border-[#C2A878]/40 rounded-tl-xl"></div>
+            <div class="absolute bottom-4 right-4 w-10 h-10 border-b-2 border-r-2 border-[#C2A878]/40 rounded-br-xl"></div>
+            <div class="absolute bottom-4 left-4 w-10 h-10 border-b-2 border-l-2 border-[#C2A878]/40 rounded-bl-xl"></div>
+
+            <!-- STAGE 1: Sealed Envelope / Open Greeting -->
+            <div id="stage-open">
+                <!-- Subtle Top Lanterns & Crescent SVG -->
+                <div class="flex justify-center items-center gap-4 mb-5 float-slow">
+                    <svg class="w-6 h-6 text-[#C2A878]/70" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2L13.5 5H10.5L12 2M9 6H15L16.5 11L15 18H9L7.5 11L9 6M10.5 19H13.5L12 22L10.5 19Z" />
+                    </svg>
+                    <svg class="w-14 h-14 text-[#6B7B6B]" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z" />
+                    </svg>
+                    <svg class="w-6 h-6 text-[#C2A878]/70" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2L13.5 5H10.5L12 2M9 6H15L16.5 11L15 18H9L7.5 11L9 6M10.5 19H13.5L12 22L10.5 19Z" />
+                    </svg>
+                </div>
+
+                <p class="text-xs tracking-[0.2em] text-[#6B7B6B] mb-2 font-medium">
+                    عيد الفطر المبارك
+                </p>
+                <h1 class="font-amiri text-3xl sm:text-4xl font-bold text-[#3D3D38] mb-3 leading-snug">
+                    وصلك إهداء خاص
+                </h1>
+                <p class="text-sm text-[#5A5A52] mb-8 font-light">
+                    اضغط على الزر لفتح التهنئة واختيار عيديتك الهادئة ✨
+                </p>
+
+                <button onclick="openGreeting()" class="w-full py-3.5 px-6 rounded-xl bg-[#6B7B6B] text-[#FFFDF9] text-sm font-medium hover:bg-[#5A695A] transition shadow-md cursor-pointer">
+                    افتح التهنئة 💌
+                </button>
+            </div>
+
+            <!-- STAGE 2: Greeting + Choose Non-Monetary Eidiya -->
+            <div id="stage-greeting" class="hidden">
+                <!-- Subtitle -->
+                <p class="text-xs tracking-[0.2em] text-[#6B7B6B] mb-2 font-medium">
+                    تَقَبَّلَ اللهُ طَاعَاتِكُمْ
+                </p>
+
+                <!-- Main Title with Random Name -->
+                <h1 class="font-amiri text-3xl sm:text-4xl font-bold text-[#3D3D38] mb-3 leading-snug">
+                    عيدك مبارك يا <span id="recipient-name" class="text-[#6B7B6B]">...</span>
+                </h1>
+
+                <!-- Divider -->
+                <div class="flex items-center justify-center gap-3 my-3">
+                    <div class="h-px w-12 bg-[#C2A878]/50"></div>
+                    <span class="text-[#C2A878] text-xs">✦</span>
+                    <div class="h-px w-12 bg-[#C2A878]/50"></div>
+                </div>
+
+                <!-- Greeting Message -->
+                <p class="text-sm text-[#5A5A52] leading-loose font-light mb-5">
+                    كل عام وأنت بخير، عساك من عواده، وأعاده الله عليك بالصحة والسلامة، وجعل أيامك كلها أعياداً وفرحاً.
+                </p>
+
+                <!-- Choose Eidiya Section (No Money) -->
+                <p class="text-xs text-[#6B7B6B] font-medium mb-3">
+                    اختر عيديتك المعنوية بالأسفل 🎁
+                </p>
+
+                <div class="grid grid-cols-3 gap-2.5 w-full mb-5">
+                    <!-- Card 1 -->
+                    <div class="perspective h-24 cursor-pointer gift-card" onclick="pickGift(this, 0)">
+                        <div class="card-inner">
+                            <div class="card-front bg-[#E8EDE8] border border-[#6B7B6B]/25 flex flex-col items-center justify-center p-2 shadow-sm">
+                                <span class="text-xl mb-1">💌</span>
+                                <span class="text-[10px] text-[#3D3D38] font-medium">عيدية ١</span>
+                            </div>
+                            <div class="card-back bg-[#6B7B6B] text-[#FFFDF9] flex flex-col items-center justify-center p-1.5 shadow-sm">
+                                <span class="text-lg mb-0.5" id="gift-icon-0">✨</span>
+                                <span class="text-[10px] font-medium leading-tight" id="gift-text-0">هدية</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="perspective h-24 cursor-pointer gift-card" onclick="pickGift(this, 1)">
+                        <div class="card-inner">
+                            <div class="card-front bg-[#E8EDE8] border border-[#6B7B6B]/25 flex flex-col items-center justify-center p-2 shadow-sm">
+                                <span class="text-xl mb-1">💌</span>
+                                <span class="text-[10px] text-[#3D3D38] font-medium">عيدية ٢</span>
+                            </div>
+                            <div class="card-back bg-[#6B7B6B] text-[#FFFDF9] flex flex-col items-center justify-center p-1.5 shadow-sm">
+                                <span class="text-lg mb-0.5" id="gift-icon-1">✨</span>
+                                <span class="text-[10px] font-medium leading-tight" id="gift-text-1">هدية</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="perspective h-24 cursor-pointer gift-card" onclick="pickGift(this, 2)">
+                        <div class="card-inner">
+                            <div class="card-front bg-[#E8EDE8] border border-[#6B7B6B]/25 flex flex-col items-center justify-center p-2 shadow-sm">
+                                <span class="text-xl mb-1">💌</span>
+                                <span class="text-[10px] text-[#3D3D38] font-medium">عيدية ٣</span>
+                            </div>
+                            <div class="card-back bg-[#6B7B6B] text-[#FFFDF9] flex flex-col items-center justify-center p-1.5 shadow-sm">
+                                <span class="text-lg mb-0.5" id="gift-icon-2">✨</span>
+                                <span class="text-[10px] font-medium leading-tight" id="gift-text-2">هدية</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Selected Gift Result -->
+                <div id="gift-result" class="hidden bg-[#F4EFE6] border border-[#C2A878]/40 rounded-xl p-3 mb-5">
+                    <p id="gift-result-text" class="text-xs text-[#3D3D38] font-medium"></p>
+                </div>
+
+                <!-- Sender Signature -->
+                <div class="bg-[#E8EDE8]/60 rounded-2xl py-2.5 px-5 inline-block mb-6 border border-[#6B7B6B]/15">
+                    <p class="text-[11px] text-[#6B7B6B] mb-0.5">مع أطيب الأمنيات</p>
+                    <p class="font-amiri text-lg font-bold text-[#3D3D38]" id="sender-name">نورة</p>
+                </div>
+
+                <!-- Interactive Buttons -->
+                <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                    <button onclick="copyGreeting()" class="w-full py-3 px-5 rounded-xl bg-[#F4EFE6] text-[#3D3D38] border border-[#C2A878]/40 text-sm font-medium hover:bg-[#EAE2D3] transition cursor-pointer">
+                        نسخ التهنئة 📋
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Subtle Footer -->
+        <p class="text-center text-xs text-[#6B7B6B]/70 mt-5">
+            صُممت بكل حب بمناسبة عيد الفطر السعيد 🤍
+        </p>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-[#3D3D38] text-[#FFFDF9] px-6 py-2.5 rounded-full text-xs font-medium shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 z-50">
+        تم نسخ التهنئة بنجاح 🤍
+    </div>
+
+    <script>
+        // Random Recipient Names
+        const randomNames = ['سارة', 'ريم', 'عبدالله', 'فهد', 'لينا', 'خالد', 'مها', 'عمر', 'شهد', 'فيصل'];
+        let selectedName = randomNames[Math.floor(Math.random() * randomNames.length)];
+
+        // Non-monetary Eidiya gifts
+        const gifts = [
+            { icon: '🤲', text: 'دعوة صادقة لك' },
+            { icon: '☕', text: 'كوب قهوة على حسابي' },
+            { icon: '🌸', text: 'باقة ورد وكلمة حلوة' },
+            { icon: '🚗', text: 'طلعة على ذوقك' },
+            { icon: '💌', text: 'رسالة لطيفة من القلب' }
+        ];
+
+        let shuffledGifts = [];
+        let hasPickedGift = false;
+
+        // Open Greeting Stage
+        function openGreeting() {
+            // Set random name
+            document.getElementById('recipient-name').textContent = selectedName;
+
+            // Shuffle gifts and pick 3
+            shuffledGifts = [...gifts].sort(() => Math.random() - 0.5).slice(0, 3);
+
+            // Switch stages
+            document.getElementById('stage-open').classList.add('hidden');
+            document.getElementById('stage-greeting').classList.remove('hidden');
+
+            // Soft celebration
+            celebrate();
+        }
+
+        // Pick a non-monetary Eidiya card
+        function pickGift(cardEl, index) {
+            if (hasPickedGift) return;
+            hasPickedGift = true;
+
+            const gift = shuffledGifts[index];
+            document.getElementById(`gift-icon-${index}`).textContent = gift.icon;
+            document.getElementById(`gift-text-${index}`).textContent = gift.text;
+            cardEl.classList.add('card-flipped');
+
+            // Dim other cards
+            document.querySelectorAll('.gift-card').forEach((c, i) => {
+                if (i !== index) {
+                    c.style.opacity = '0.45';
+                    c.style.pointerEvents = 'none';
+                }
+            });
+
+            // Show result
+            const resultBox = document.getElementById('gift-result');
+            const resultText = document.getElementById('gift-result-text');
+            resultText.textContent = `عيديتك يا ${selectedName}: ${gift.text} ${gift.icon}`;
+            resultBox.classList.remove('hidden');
+
+            celebrate();
+        }
+
+        // Gentle Celebration Confetti
+        function celebrate() {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 65,
+                    spread: 70,
+                    origin: { y: 0.65 },
+                    colors: ['#C2A878', '#6B7B6B', '#E8EDE8', '#F4EFE6', '#D4C3A3']
+                });
+            }
+        }
+
+        // Copy Greeting to Clipboard
+        function copyGreeting() {
+            const text = `عيدك مبارك يا ${selectedName}، كل عام وأنت بخير وعساك من عواده! تقبل الله طاعاتكم وأعاده الله عليك بالصحة والسلامة. ✨🤍\n\nمن: نورة`;
+
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            document.body.appendChild(textArea);
+            textArea.select();
+            try {
+                document.execCommand("copy");
+                showToast();
+            } catch (err) {
+                console.error("Failed to copy text");
+            }
+            document.body.removeChild(textArea);
+        }
+
+        function showToast() {
+            const toast = document.getElementById('toast');
+            toast.style.opacity = '1';
+            setTimeout(() => {
+                toast.style.opacity = '0';
+            }, 2200);
+        }
+    </script>
+</body>
+</html>
